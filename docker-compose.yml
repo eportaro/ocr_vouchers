@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mail-ingestion:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      # - ./src:/app/src  <-- Comentado para PROD: Usar codigo dentro de la imagen
+      - "C:/Users/eportaro/OneLake - Microsoft/automatizacion_ia/bpo_project.Lakehouse:/lakehouse/default"
+      - "C:/Users/eportaro/OneLake - Microsoft/automatizacion_ia/bpo_project.Lakehouse:/lakehouse/default"
+      - ./.env:/app/.env
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    # Run the main script by default
+    command: python -m src.main
