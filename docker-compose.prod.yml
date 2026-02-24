@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mail-ingestion:
+    image: bpo_oracle_image:latest
+    container_name: bpo_oracle_container
+    # build: .  <-- No build in prod, use loaded image
+    volumes:
+      # ACTUALIZAR ESTA RUTA EN EL SERVIDOR PROD
+      # Mapear la carpeta del host donde se guardaran los archivos a /lakehouse/default
+      - ./lakehouse_data:/lakehouse/default
+
+      # Mapear .env local
+      - ./.env:/app/.env
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    # Run the main script by default
+    command: python -m src.main
